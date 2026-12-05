@@ -1,0 +1,5 @@
+data/
+notebooks/work/
+.ipynb_checkpoints/
+__pycache__/
+notebooks/executed/

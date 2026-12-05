@@ -1,0 +1,10 @@
+{
+  "name": "NenuFAR calibration hands-on",
+  "image": "ghcr.io/flomertens/nenufar-cal-handson:2026.12",
+  "hostRequirements": {"cpus": 4, "memory": "16gb"},
+  "remoteUser": "student",
+  "postCreateCommand": "bash fetch_data.sh",
+  "customizations": {
+    "vscode": {"extensions": ["ms-toolsai.jupyter", "ms-python.python"]}
+  }
+}
