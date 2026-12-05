@@ -6,6 +6,6 @@ RUN pip3 list --format=freeze | grep -iE '^(numpy|scipy|h5py|python-casacore|ast
     && pip3 install --no-cache-dir -c /tmp/pins.txt jupyterlab ipykernel nenucal \
     && rm /tmp/pins.txt
 
-RUN useradd -m -u 1000 -s /bin/bash student
-USER student
-WORKDIR /home/student
+RUN useradd -m -u 1000 -s /bin/bash user
+USER user
+WORKDIR /home/user

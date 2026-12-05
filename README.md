@@ -18,7 +18,7 @@ installed and downloads the observation (about 2 GB) into `data/`. Open the note
 Without Codespaces, with Docker:
 
     python3 fetch_data.py
-    docker run --rm -it -p 8888:8888 -v $PWD:/home/student/course -w /home/student/course \
+    docker run --rm -it -p 8888:8888 -v $PWD:/home/user/course -w /home/user/course \
         ghcr.io/flomertens/nenufar-cal-handson:2026.12 jupyter lab --ip 0.0.0.0
 
 ## Image
