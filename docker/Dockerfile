@@ -6,6 +6,8 @@ RUN pip3 list --format=freeze | grep -iE '^(numpy|scipy|h5py|python-casacore|ast
     && pip3 install --no-cache-dir -c /tmp/pins.txt jupyterlab ipykernel nenucal \
     && rm /tmp/pins.txt
 
-RUN useradd -m -u 1000 -s /bin/bash user
+# Remove the Singularity links of the original image, which block a conversion back to SIF
+RUN rm -f /singularity /environment /.exec /.run /.shell /.test \
+    && useradd -m -u 1000 -s /bin/bash user
 USER user
 WORKDIR /home/user

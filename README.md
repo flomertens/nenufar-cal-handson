@@ -15,11 +15,17 @@ Click **Code → Codespaces → Create codespace on main**. The machine starts w
 installed and downloads the observation (about 2 GB) into `data/`. Open the notebooks from
 `notebooks/` and select the Python kernel.
 
-Without Codespaces, with Docker:
+Locally, get the data, then start JupyterLab from the course image with Docker:
 
     python3 fetch_data.py
     docker run --rm -it -p 8888:8888 -v $PWD:/home/user/course -w /home/user/course \
         ghcr.io/flomertens/nenufar-cal-handson:2026.12 jupyter lab --ip 0.0.0.0
+
+or with Singularity or Apptainer (same commands with `apptainer`):
+
+    python3 fetch_data.py
+    singularity pull nenufar-cal-handson.sif docker://ghcr.io/flomertens/nenufar-cal-handson:2026.12
+    singularity exec --cleanenv --env PYTHONNOUSERSITE=1 nenufar-cal-handson.sif jupyter lab
 
 ## Image
 
