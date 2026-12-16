@@ -1,7 +1,7 @@
 # NenuFAR calibration hands-on
 
 A Jupyter notebook on antenna-based calibration with 4 hours of a NenuFAR observation of the
-NT04 field (2025-02-26, 66–69 MHz):
+NT04 field (2025-02-25, 66–69 MHz):
 
 1. **The data**: the measurement set, the array, the uv coverage, the visibilities of one
    baseline, data quality statistics and a dirty image.
@@ -99,7 +99,7 @@ account out of the container. On a remote machine, forward the port first: `ssh 
 
 ## The data
 
-`data/obs.MS`: NT04 field (RA 7h20m, Dec +35°), 2025-02-26 18:20–22:20 UTC, 74 mini-arrays,
+`data/obs.MS`: NT04 field (RA 7h20m, Dec +35°), 2025-02-25 18:20–22:20 UTC, 75 mini-arrays,
 16 channels of 183 kHz from 66.0 to 68.9 MHz, 16-s time steps. The data are flagged and
 corrected for the bandpass. `fetch_data.py` downloads them from the `data-v1` release of this
 repository.
