@@ -91,9 +91,6 @@ account out of the container. On a remote machine, forward the port first: `ssh 
   repository. Start it from the repository folder.
 * **A DP3 cell never finishes**, or an error about a table lock: another notebook or Python
   session has the measurement set open. Close it (or restart its kernel) and run the cell again.
-* **The catalogue server cannot be reached**: the notebook then uses the copy of the catalogue in
-  `models/`, nothing to do.
-* **No space left on device**: each calibrated column adds 1.2 GB to the measurement set.
 * **Start again from scratch**: delete `notebooks/work/` and `data/`, then run
   `python3 fetch_data.py` again.
 
@@ -106,16 +103,3 @@ repository.
 
 `models/`: the A-team model, a NenuFAR model of the NT04 field and a copy of the LCS165
 catalogue around the field.
-
-## Building the image
-
-`docker/Dockerfile` adds JupyterLab, nenucal and aoquality to `kariukic/lftools_pspipe:20260917`
-(DP3 6.6, WSClean 3.7, AOFlagger 3.5, casacore):
-
-    docker build -t ghcr.io/flomertens/nenufar-cal-handson:2026.12 docker
-    docker push ghcr.io/flomertens/nenufar-cal-handson:2026.12
-
-The Singularity image is built from it and pushed to the same package:
-
-    singularity build nenufar-cal-handson.sif docker-daemon://ghcr.io/flomertens/nenufar-cal-handson:2026.12
-    singularity push nenufar-cal-handson.sif oras://ghcr.io/flomertens/nenufar-cal-handson:2026.12-sif
