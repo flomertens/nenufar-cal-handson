@@ -91,8 +91,6 @@ account out of the container. On a remote machine, forward the port first: `ssh 
   repository. Start it from the repository folder.
 * **A DP3 cell never finishes**, or an error about a table lock: another notebook or Python
   session has the measurement set open. Close it (or restart its kernel) and run the cell again.
-* **Start again from scratch**: delete `notebooks/work/` and `data/`, then run
-  `python3 fetch_data.py` again.
 
 ## The data
 
