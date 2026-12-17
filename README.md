@@ -49,12 +49,8 @@ JupyterLab in the container:
     docker run --rm -it --network host -u $(id -u):$(id -g) -e HOME=/tmp -v "$PWD":/course -w /course \
         ghcr.io/flomertens/nenufar-cal-handson:2026.12 jupyter lab
 
-Open the `http://127.0.0.1:8888/lab?token=...` link printed in the terminal (the port is 8889 or
-higher if 8888 is already taken).
+Open the `http://127.0.0.1:8888/lab?token=...` link printed in the terminal.
 
-* With Docker Desktop (Mac, Windows), enable host networking in **Settings → Resources →
-  Network**, or replace `--network host` by `-p 8888:8888` and add `--ip 0.0.0.0` after
-  `jupyter lab`.
 * The image is built for x86-64. On a Mac with an Apple processor it runs under emulation and is
   much slower: prefer Codespaces.
 
